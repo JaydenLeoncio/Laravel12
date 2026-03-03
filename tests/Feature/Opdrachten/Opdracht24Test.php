@@ -74,7 +74,7 @@ test('tasks edit page displays correct project dropdown options and selected val
 
     foreach ($projects as $dropdownProject) {
         $response->assertSee('value="'.$dropdownProject->id.'"', false);
-        $response->assertSee($dropdownProject->name, false);
+        $response->assertSee(htmlspecialchars($dropdownProject->name, ENT_QUOTES), false);
         if ($task->project_id == $dropdownProject->id) {
             $response->assertSeeInOrder(['value="'.$dropdownProject->id.'"', 'selected'], false);
         }

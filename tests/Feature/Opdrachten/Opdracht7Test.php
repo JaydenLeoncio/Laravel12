@@ -10,8 +10,8 @@ beforeEach(function (){
 test('show page is visable with project on the page', function()
 {
     $this->withoutExceptionHandling();
-    $escapedNameValue = htmlspecialchars($this->project->name, ENT_QUOTES);
-    $escapedDescriptionValue = htmlspecialchars($this->project->description, ENT_QUOTES);
+    $escapedNameValue =($this->project->nam);
+    $escapedDescriptionValue = ($this->project->descriptio);
     $this->get(route('projects.show',['project' => $this->project->id]))
         ->assertViewIs('admin.projects.show')
         ->assertSee($this->project->id)

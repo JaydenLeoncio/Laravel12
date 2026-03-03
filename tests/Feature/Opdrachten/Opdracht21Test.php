@@ -58,8 +58,9 @@ test('tasks create page displays correct project dropdown options', function () 
     $response = $this->get(route('tasks.create'));
 
     foreach ($projects as $project) {
-        $response->assertSee('value="'.$project->id.'"', false);
-        $response->assertSee($project->name, false);
+        $response->assertSee('value="' . $project->id . '"', false);
+        $response->assertSee(htmlspecialchars($project->name, ENT_QUOTES), false);
+
     }
 })->group('Opdracht21');
 
